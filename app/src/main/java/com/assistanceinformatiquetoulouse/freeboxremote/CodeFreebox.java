@@ -20,7 +20,7 @@ public class CodeFreebox {
     // Methode lireCode
     public String lireCode() {
         byte[] lBytes;
-        String code;
+        StringBuilder lCode;
         File lFile;
         FileInputStream lFileInputStream;
         try {
@@ -31,21 +31,21 @@ public class CodeFreebox {
                 lBytes = new byte[(int) lFile.length()];
                 lFileInputStream.read(lBytes);
                 lFileInputStream.close();
-                code = "";
+                lCode = new StringBuilder();
                 for (byte b : lBytes) {
-                    code += String.format("%c", b);
+                    lCode.append(String.format("%c", b));
                 }
             }
             else
             {
-                code = null;
+                return(null);
             }
         }
         catch(IOException e) {
-            code = null;
             Log.d("CodeFreebox/lireCode", e.toString());
+            return(null);
         }
-        return(code);
+        return(lCode.toString());
     }
 
     // Méthode ecrireCode

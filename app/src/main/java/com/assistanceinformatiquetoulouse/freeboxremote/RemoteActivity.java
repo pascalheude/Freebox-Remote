@@ -1,14 +1,17 @@
 package com.assistanceinformatiquetoulouse.freeboxremote;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.DialogInterface;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.os.Handler;
-import android.support.design.widget.FloatingActionButton;
-import android.support.design.widget.Snackbar;
-import android.support.v7.app.AlertDialog;
-import android.support.v7.app.AppCompatActivity;
-import android.support.v7.widget.Toolbar;
+import android.os.Looper;
+import com.google.android.material.snackbar.Snackbar;
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import android.view.View;
@@ -76,6 +79,7 @@ public class RemoteActivity extends AppCompatActivity {
         }
     }
 
+    @SuppressLint("ClickableViewAccessibility")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -138,7 +142,7 @@ public class RemoteActivity extends AppCompatActivity {
         {
         }
 
-        FloatingActionButton fab = (FloatingActionButton) findViewById(R.id.fab);
+        View fab = (View) findViewById(R.id.fab);
         fab.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -397,7 +401,7 @@ public class RemoteActivity extends AppCompatActivity {
             public boolean onTouch(View v, MotionEvent event) {
                 if (event.getAction() == MotionEvent.ACTION_DOWN) {
                     if (pHandler == null) {
-                        pHandler = new Handler();
+                        pHandler = new Handler(Looper.getMainLooper());
                         pHandler.post(actionButtonRewind);
                         return(false);
                     }
@@ -417,7 +421,7 @@ public class RemoteActivity extends AppCompatActivity {
                 }
                 return(false);
             }
-            Runnable actionButtonRewind = new Runnable() {
+            final Runnable actionButtonRewind = new Runnable() {
                 @Override public void run() {
                     String lURL = String.format(getString(R.string.URL), "bwd", pCode);
                     DownloadTask downloadTask = new DownloadTask(getApplicationContext());
@@ -432,7 +436,7 @@ public class RemoteActivity extends AppCompatActivity {
             public boolean onTouch(View v, MotionEvent event) {
                 if (event.getAction() == MotionEvent.ACTION_DOWN) {
                     if (pHandler == null) {
-                        pHandler = new Handler();
+                        pHandler = new Handler(Looper.getMainLooper());
                         pHandler.post(actionButtonForward);
                         return(false);
                     }
@@ -452,7 +456,7 @@ public class RemoteActivity extends AppCompatActivity {
                 }
                 return(false);
             }
-            Runnable actionButtonForward = new Runnable() {
+            final Runnable actionButtonForward = new Runnable() {
                 @Override public void run() {
                     String lURL = String.format(getString(R.string.URL), "fwd", pCode);
                     DownloadTask downloadTask = new DownloadTask(getApplicationContext());
@@ -474,8 +478,13 @@ public class RemoteActivity extends AppCompatActivity {
     public boolean onOptionsItemSelected(MenuItem item) {
         if (item.getItemId() == R.id.action_about) {
             AlertDialog.Builder lAlertDialog = new AlertDialog.Builder(this);
-            lAlertDialog.setTitle("Télécommande Freebox\nVersion " + this.getString(R.string.version));
-            lAlertDialog.setMessage("© AIT 2022 (pascalh)\n\nassistanceinformatiquetoulouse@gmail.com");
+            try {
+                lAlertDialog.setTitle("Télécommande Freebox\nVersion " + getPackageManager()
+                        .getPackageInfo(getPackageName(), 0).versionName);
+            } catch (PackageManager.NameNotFoundException e) {
+                lAlertDialog.setTitle("Télécommande Freebox");
+            }
+            lAlertDialog.setMessage("© AIT 2026 (pascalh)\n\nassistanceinformatiquetoulouse@gmail.com");
             lAlertDialog.setPositiveButton("OK", new DialogInterface.OnClickListener() {
                 public void onClick(DialogInterface dialog, int whichButton) {
                 }});

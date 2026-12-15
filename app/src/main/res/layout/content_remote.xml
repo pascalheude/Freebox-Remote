@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<android.support.constraint.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -12,9 +11,13 @@
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        android:layout_marginTop="20dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent">
         <ImageButton
             android:id="@+id/imageButtonMute"
+            android:contentDescription="@string/desc_mute"
             android:layout_width="@dimen/size_image_button_mute"
             android:layout_height="@dimen/size_image_button_mute"
             android:layout_alignParentStart="true"
@@ -23,17 +26,19 @@
             app:srcCompat="@drawable/mute" />
         <Button
             android:id="@+id/buttonFree"
-            android:layout_width="wrap_content"
+            android:layout_width="200dp"
             android:layout_height="wrap_content"
             android:layout_alignParentTop="true"
             android:layout_centerHorizontal="true"
-            android:text="free"
+            android:text="@string/free"
             android:textColor="@color/free"
-            android:textSize="30dp"
+            android:textSize="30sp"
             android:textStyle="bold|italic"
-            android:textAllCaps="false"/>
+            android:textAllCaps="false"
+            android:background="@drawable/border_button" />
         <ImageButton
             android:id="@+id/imageButtonPower"
+            android:contentDescription="@string/desc_power"
             android:layout_width="@dimen/size_image_button_power"
             android:layout_height="@dimen/size_image_button_power"
             android:layout_alignParentRight="true"
@@ -48,8 +53,10 @@
             android:layout_below="@+id/imageButtonMute"
             android:layout_marginStart="@dimen/left_margin"
             android:layout_marginTop="20dp"
-            android:text="1"
-            android:textSize="24sp" />
+            android:text="@string/un"
+            android:textSize="24sp"
+            android:textColor="@color/black"
+            android:background="@drawable/border_button" />
         <Button
             android:id="@+id/button2"
             android:layout_width="@dimen/size_button_num"
@@ -57,8 +64,10 @@
             android:layout_alignTop="@+id/button1"
             android:layout_toRightOf="@+id/button1"
             android:layout_marginStart="@dimen/margin_inter_button_num"
-            android:text="2"
-            android:textSize="24sp" />
+            android:text="@string/deux"
+            android:textSize="24sp"
+            android:textColor="@color/black"
+            android:background="@drawable/border_button"/>
         <Button
             android:id="@+id/button3"
             android:layout_width="@dimen/size_button_num"
@@ -66,8 +75,10 @@
             android:layout_alignTop="@+id/button1"
             android:layout_toRightOf="@id/button2"
             android:layout_marginStart="@dimen/margin_inter_button_num"
-            android:text="3"
-            android:textSize="24sp" />
+            android:text="@string/trois"
+            android:textSize="24sp"
+            android:textColor="@color/black"
+            android:background="@drawable/border_button"/>
         <Button
             android:id="@+id/button4"
             android:layout_width="@dimen/size_button_num"
@@ -75,8 +86,10 @@
             android:layout_alignTop="@id/button1"
             android:layout_toRightOf="@+id/button3"
             android:layout_marginStart="@dimen/margin_inter_button_num"
-            android:text="4"
-            android:textSize="24sp" />
+            android:text="@string/quatre"
+            android:textSize="24sp"
+            android:textColor="@color/black"
+            android:background="@drawable/border_button"/>
         <Button
             android:id="@+id/button5"
             android:layout_width="@dimen/size_button_num"
@@ -84,8 +97,10 @@
             android:layout_alignTop="@+id/button1"
             android:layout_toRightOf="@+id/button4"
             android:layout_marginStart="@dimen/margin_inter_button_num"
-            android:text="5"
-            android:textSize="24sp" />
+            android:text="@string/cinq"
+            android:textSize="24sp"
+            android:textColor="@color/black"
+            android:background="@drawable/border_button"/>
         <Button
             android:id="@+id/button6"
             android:layout_width="@dimen/size_button_num"
@@ -94,8 +109,10 @@
             android:layout_below="@+id/button1"
             android:layout_marginStart="@dimen/left_margin"
             android:layout_marginTop="@dimen/margin_inter_button_num"
-            android:text="6"
-            android:textSize="24sp" />
+            android:text="@string/six"
+            android:textSize="24sp"
+            android:textColor="@color/black"
+            android:background="@drawable/border_button"/>
         <Button
             android:id="@+id/button7"
             android:layout_width="@dimen/size_button_num"
@@ -103,8 +120,10 @@
             android:layout_alignTop="@+id/button6"
             android:layout_toRightOf="@+id/button6"
             android:layout_marginStart="@dimen/margin_inter_button_num"
-            android:text="7"
-            android:textSize="24sp" />
+            android:text="@string/sept"
+            android:textSize="24sp"
+            android:textColor="@color/black"
+            android:background="@drawable/border_button"/>
         <Button
             android:id="@+id/button8"
             android:layout_width="@dimen/size_button_num"
@@ -112,8 +131,10 @@
             android:layout_alignTop="@+id/button6"
             android:layout_toRightOf="@+id/button7"
             android:layout_marginStart="@dimen/margin_inter_button_num"
-            android:text="8"
-            android:textSize="24sp" />
+            android:text="@string/huit"
+            android:textSize="24sp"
+            android:textColor="@color/black"
+            android:background="@drawable/border_button"/>
         <Button
             android:id="@+id/button9"
             android:layout_width="@dimen/size_button_num"
@@ -121,8 +142,10 @@
             android:layout_alignTop="@+id/button6"
             android:layout_toRightOf="@+id/button8"
             android:layout_marginStart="@dimen/margin_inter_button_num"
-            android:text="9"
-            android:textSize="24sp" />
+            android:text="@string/neuf"
+            android:textSize="24sp"
+            android:textColor="@color/black"
+            android:background="@drawable/border_button"/>
         <Button
             android:id="@+id/button0"
             android:layout_width="@dimen/size_button_num"
@@ -130,8 +153,10 @@
             android:layout_alignTop="@+id/button6"
             android:layout_toRightOf="@+id/button9"
             android:layout_marginStart="@dimen/margin_inter_button_num"
-            android:text="0"
-            android:textSize="24sp" />
+            android:text="@string/zéro"
+            android:textSize="24sp"
+            android:textColor="@color/black"
+            android:background="@drawable/border_button"/>
         <Space
             android:id="@+id/space"
             android:layout_width="wrap_content"
@@ -139,15 +164,17 @@
             android:layout_alignParentStart="true"
             android:layout_below="@id/button6"
             android:layout_marginTop="20dp" />
-        <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:orientation="horizontal"
+            android:orientation="vertical"
             android:layout_below="@+id/space">
             <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1" >
+                android:id="@+id/bloc1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="20dp" >
                 <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -155,22 +182,26 @@
                     android:layout_marginStart="@dimen/left_margin" >
                     <ImageButton
                         android:id="@+id/imageButtonB"
+                        android:contentDescription="@string/desc_rewind"
                         android:layout_width="@dimen/size_image_button_arrow"
                         android:layout_height="@dimen/size_image_button_arrow"
+                        android:background="@drawable/border_image_button"
+                        android:padding="4dp"
                         app:srcCompat="@drawable/back" />
                     <ImageButton
                         android:id="@+id/imageButtonLeft"
+                        android:contentDescription="@string/desc_left"
                         android:layout_width="@dimen/size_image_button_arrow"
                         android:layout_height="@dimen/size_image_button_arrow"
-                        android:layout_below="@+id/buttonB"
                         android:layout_marginTop="@dimen/margin_arrow"
                         app:srcCompat="@drawable/arrow_left" />
                     <ImageButton
                         android:id="@+id/imageButtonM"
+                        android:contentDescription="@string/desc_menu"
                         android:layout_width="@dimen/size_image_button_arrow"
                         android:layout_height="@dimen/size_image_button_arrow"
-                        android:layout_below="@+id/imageButtonLeft"
-                        android:layout_marginTop="@dimen/margin_arrow"
+                        android:background="@drawable/border_image_button"
+                        android:padding="4dp"
                         app:srcCompat="@drawable/menu" />
                 </LinearLayout>
                 <LinearLayout
@@ -180,6 +211,7 @@
                     android:layout_marginStart="@dimen/margin_arrow">
                     <ImageButton
                         android:id="@+id/imageButtonUp"
+                        android:contentDescription="@string/desc_up"
                         android:layout_width="@dimen/size_image_button_arrow"
                         android:layout_height="@dimen/size_image_button_arrow"
                         android:layout_alignTop="@+id/imageButtonB"
@@ -189,16 +221,20 @@
                         android:id="@+id/buttonOK"
                         android:layout_width="@dimen/size_image_button_arrow"
                         android:layout_height="@dimen/size_image_button_arrow"
-                        android:layout_below="@+id/imageButtonUp"
                         android:layout_marginTop="@dimen/margin_arrow"
-                        android:text="OK"
-                        android:textSize="19dp"
-                        android:textStyle="bold" />
+                        android:text="@string/ok"
+                        android:textColor="@color/black"
+                        android:textStyle="bold"
+                        android:maxLines="1"
+                        app:autoSizeTextType="uniform"
+                        app:autoSizeMinTextSize="10sp"
+                        app:autoSizeMaxTextSize="26sp"
+                        android:background="@drawable/border_button"/>
                     <ImageButton
                         android:id="@+id/imageButtonDown"
+                        android:contentDescription="@string/desc_down"
                         android:layout_width="@dimen/size_image_button_arrow"
                         android:layout_height="@dimen/size_image_button_arrow"
-                        android:layout_below="@+id/buttonOK"
                         android:layout_marginTop="@dimen/margin_arrow"
                         app:srcCompat="@drawable/arrow_down" />
                 </LinearLayout>
@@ -209,113 +245,157 @@
                     android:layout_marginStart="@dimen/margin_arrow">
                     <ImageButton
                         android:id="@+id/imageButtonS"
+                        android:contentDescription="@string/desc_search"
                         android:layout_width="@dimen/size_image_button_arrow"
                         android:layout_height="@dimen/size_image_button_arrow"
-                        android:layout_alignTop="@+id/imageButtonB"
-                        android:layout_toRightOf="@+id/imageButtonUp"
+                        android:background="@drawable/border_image_button"
+                        android:padding="4dp"
                         app:srcCompat="@drawable/search" />
                     <ImageButton
                         android:id="@+id/imageButtonRight"
+                        android:contentDescription="@string/desc_right"
                         android:layout_width="@dimen/size_image_button_arrow"
                         android:layout_height="@dimen/size_image_button_arrow"
-                        android:layout_below="@+id/buttonS"
                         android:layout_marginTop="@dimen/margin_arrow"
                         app:srcCompat="@drawable/arrow_right" />
                     <ImageButton
                         android:id="@+id/imageButtonI"
+                        android:contentDescription="@string/desc_info"
                         android:layout_width="@dimen/size_image_button_arrow"
                         android:layout_height="@dimen/size_image_button_arrow"
-                        android:layout_below="@+id/imageButtonRight"
-                        android:layout_marginTop="@dimen/margin_arrow"
+                        android:background="@drawable/border_image_button"
+                        android:padding="4dp"
                         app:srcCompat="@drawable/info" />
                 </LinearLayout>
             </LinearLayout>
             <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1">
+                android:id="@+id/bloc2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="20dp"
+                android:orientation="vertical">
+
                 <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:layout_marginStart="@dimen/margin_arrow">
+                    android:orientation="horizontal">
                     <Button
                         android:id="@+id/buttonVolInc"
                         android:layout_width="@dimen/size_button"
                         android:layout_height="@dimen/size_button"
                         android:gravity="center"
-                        android:text="+"
-                        android:textSize="24dp" />
-                    <TextView
-                        android:layout_width="@dimen/size_button"
-                        android:layout_height="@dimen/size_button"
-                        android:layout_marginTop="5dp"
-                        android:gravity="center"
-                        android:text="VOL" />
+                        android:text="@string/plus"
+                        android:textSize="24dp"
+                        android:textColor="@color/black"
+                        android:background="@drawable/border_button"/>
                     <Button
-                        android:id="@+id/buttonVolDec"
+                        android:id="@+id/buttonVirtual1"
                         android:layout_width="@dimen/size_button"
                         android:layout_height="@dimen/size_button"
-                        android:layout_marginTop="5dp"
-                        android:gravity="center"
-                        android:text="-"
-                        android:textSize="24dp" />
-                    <ImageButton
-                        android:id="@+id/imageButtonRewind"
-                        android:layout_width="@dimen/size_button"
-                        android:layout_height="@dimen/size_button"
-                        app:srcCompat="@drawable/rewind" />
-                </LinearLayout>
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:layout_marginStart="@dimen/margin_arrow">
-                    <TextView
-                        android:layout_width="@dimen/size_button"
-                        android:layout_height="@dimen/size_button" />
-                    <TextView
-                        android:layout_width="@dimen/size_button"
-                        android:layout_height="@dimen/size_button" />
-                    <ImageButton
-                        android:id="@+id/imageButtonRecord"
-                        android:layout_width="@dimen/size_button"
-                        android:layout_height="@dimen/size_button"
-                        app:srcCompat="@drawable/record" />
-                    <ImageButton
-                        android:id="@+id/imageButtonPlay"
-                        android:layout_width="@dimen/size_button"
-                        android:layout_height="@dimen/size_button"
-                        app:srcCompat="@drawable/play_pause" />
-                </LinearLayout>
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:layout_marginStart="@dimen/margin_arrow">
+                        android:visibility="invisible"
+                        android:text="@string/plus" />
                     <Button
                         android:id="@+id/buttonProgInc"
                         android:layout_width="@dimen/size_button"
                         android:layout_height="@dimen/size_button"
                         android:gravity="center"
-                        android:text="+"
-                        android:textSize="24dp" />
+                        android:text="@string/plus"
+                        android:textSize="24dp"
+                        android:textColor="@color/black"
+                        android:background="@drawable/border_button"/>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:orientation="horizontal">
                     <TextView
                         android:layout_width="@dimen/size_button"
-                        android:layout_height="@dimen/size_button"
-                        android:layout_marginTop="5dp"
+                        android:layout_height="wrap_content"
                         android:gravity="center"
-                        android:text="PROG" />
+                        android:text="@string/vol"
+                        android:textSize="20sp"
+                        android:textStyle="bold" />
+                    <TextView
+                        android:id="@+id/textVirtual1"
+                        android:layout_width="@dimen/size_button"
+                        android:layout_height="wrap_content"
+                        android:visibility="invisible"
+                        android:text="@string/vol" />
+                    <TextView
+                        android:layout_width="@dimen/size_button"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:text="@string/prog"
+                        android:textSize="20sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:orientation="horizontal">
+                    <Button
+                        android:id="@+id/buttonVolDec"
+                        android:layout_width="@dimen/size_button"
+                        android:layout_height="@dimen/size_button"
+                        android:gravity="center"
+                        android:text="@string/moins"
+                        android:textSize="24sp"
+                        android:textColor="@color/black"
+                        android:background="@drawable/border_button"/>
+                    <Space
+                        android:layout_width="@dimen/margin_arrow"
+                        android:layout_height="match_parent" />
+                    <ImageButton
+                        android:id="@+id/imageButtonRecord"
+                        android:contentDescription="@string/desc_record"
+                        android:layout_width="@dimen/size_button"
+                        android:layout_height="@dimen/size_button"
+                        app:srcCompat="@drawable/record" />
+                    <Space
+                        android:layout_width="@dimen/margin_arrow"
+                        android:layout_height="match_parent" />
                     <Button
                         android:id="@+id/buttonProgDec"
                         android:layout_width="@dimen/size_button"
                         android:layout_height="@dimen/size_button"
-                        android:layout_marginTop="5dp"
                         android:gravity="center"
-                        android:text="-"
-                        android:textSize="24dp" />
+                        android:text="@string/moins"
+                        android:textSize="24dp"
+                        android:textColor="@color/black"
+                        android:background="@drawable/border_button"/>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:orientation="horizontal">
+                    <ImageButton
+                        android:id="@+id/imageButtonRewind"
+                        android:contentDescription="@string/desc_rewind"
+                        android:layout_width="@dimen/size_button"
+                        android:layout_height="@dimen/size_button"
+                        app:srcCompat="@drawable/rewind" />
+                    <Space
+                        android:layout_width="@dimen/margin_arrow"
+                        android:layout_height="match_parent" />
+                    <ImageButton
+                        android:id="@+id/imageButtonPlay"
+                        android:contentDescription="@string/desc_play"
+                        android:layout_width="@dimen/size_button"
+                        android:layout_height="@dimen/size_button"
+                        app:srcCompat="@drawable/play_pause" />
+                    <Space
+                        android:layout_width="@dimen/margin_arrow"
+                        android:layout_height="match_parent" />
                     <ImageButton
                         android:id="@+id/imageButtonForward"
+                        android:contentDescription="@string/desc_forward"
                         android:layout_width="@dimen/size_button"
                         android:layout_height="@dimen/size_button"
                         app:srcCompat="@drawable/forward" />
@@ -324,4 +404,4 @@
         </LinearLayout>
     </RelativeLayout>
 
-</android.support.constraint.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,7 +1,8 @@
 package com.assistanceinformatiquetoulouse.freeboxremote;
 
 import android.content.Context;
-import android.os.AsyncTask;
+import android.os.Handler;
+import android.os.Looper;
 import android.util.Log;
 import android.widget.Toast;
 
@@ -9,71 +10,63 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
-
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 // Class DownloadTask
-public class DownloadTask extends AsyncTask<String, Void, String> {
+public class DownloadTask {
     // Attributs privés
-    Context pContext;
+    private static final ExecutorService EXECUTOR = Executors.newSingleThreadExecutor();
+    private final Context pContext;
 
-    // Méthode lireDonneesDepuisURL
-    private String lireDonneesDepuisURL(String url) throws IOException {
-        String lDonnees = "";
-        InputStream lInputStream = null;
-        URL lURL = new URL(url);
-        try {
-            // Creer une communication http pour communiquer avec l'URL
-            HttpURLConnection lHttpURLConnection = (HttpURLConnection) lURL.openConnection();
-            // Connexion à l'URL
-            lHttpURLConnection.connect();
-            // Lire le flux depuis la connexion
-            lInputStream = lHttpURLConnection.getInputStream();
-        }
-        catch(Exception e) {
-            Log.d("Error downloading url", e.toString());
-            lDonnees = null;
-        }
-        finally {
-            if (lInputStream != null)
-            {
-                lInputStream.close();
-            }
-            else
-            {
-            }
-        }
-        return(lDonnees);
-    }
-
-    // Contructor
+    // Constructor
     public DownloadTask(Context a_context) {
         pContext = a_context;
     }
 
-    @Override
-    protected void onPreExecute() {
-        super.onPreExecute();
+    public void execute(final String a_url) {
+        EXECUTOR.execute(new Runnable() {
+            @Override
+            public void run() {
+                if (!lireDonneesDepuisURL(a_url)) {
+                    new Handler(Looper.getMainLooper()).post(new Runnable() {
+                        @Override
+                        public void run() {
+                            Toast.makeText(pContext, "Impossible de se connecter à la freebox", Toast.LENGTH_LONG).show();
+                        }
+                    });
+                }
+            }
+        });
     }
 
-    @Override
-    protected String doInBackground(String... url) {
-        try
-        {
-            return(lireDonneesDepuisURL(url[0]));
+    // Méthode lireDonneesDepuisURL
+    private boolean lireDonneesDepuisURL(String a_url) {
+        InputStream lInputStream = null;
+        HttpURLConnection lHttpURLConnection = null;
+        try {
+            lHttpURLConnection = (HttpURLConnection) new URL(a_url).openConnection();
+            lHttpURLConnection.setConnectTimeout(5000);
+            lHttpURLConnection.setReadTimeout(5000);
+            lHttpURLConnection.connect();
+            lInputStream = lHttpURLConnection.getInputStream();
+            return(true);
         }
-        catch(IOException e)
-        {
-            Log.d("Background Task", e.toString());
+        catch(Exception e) {
+            Log.d("Error downloading url", e.toString());
+            return(false);
         }
-        return(null);
-    }
-
-    @Override
-    protected void onPostExecute(String result) {
-        if (result == null) {
-            Toast.makeText(pContext, "Impossible de se connecter à la freebox", Toast.LENGTH_LONG);
-        }
-        else {
+        finally {
+            if (lInputStream != null) {
+                try {
+                    lInputStream.close();
+                }
+                catch (IOException lException) {
+                }
+            }
+            if (lHttpURLConnection != null) {
+                lHttpURLConnection.disconnect();
+            }
         }
     }
 }

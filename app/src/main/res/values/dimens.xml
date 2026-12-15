@@ -8,5 +8,6 @@
     <dimen name="size_button_num">60dp</dimen>
     <dimen name="size_image_button_arrow">60dp</dimen>
     <dimen name="margin_arrow">0dp</dimen>
-    <dimen name="size_button">50dp</dimen>
+    <dimen name="size_button">60dp</dimen>
+    <dimen name="text_height">20dp</dimen>
 </resources>
