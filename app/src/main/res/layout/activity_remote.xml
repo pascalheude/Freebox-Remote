@@ -38,7 +38,7 @@
             android:layout_width="24dp"
             android:layout_height="24dp"
             android:layout_gravity="center"
-            android:src="@mipmap/ic_freeboxremote"
+            android:src="@drawable/code_telecommande"
             android:importantForAccessibility="no" />
 
     </FrameLayout>

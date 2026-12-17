@@ -8,6 +8,9 @@ import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 import com.google.android.material.snackbar.Snackbar;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
@@ -84,6 +87,7 @@ public class RemoteActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         pContext = this;
+        hideSystemBars();
         setContentView(R.layout.activity_remote);
         Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
@@ -484,7 +488,8 @@ public class RemoteActivity extends AppCompatActivity {
             } catch (PackageManager.NameNotFoundException e) {
                 lAlertDialog.setTitle("Télécommande Freebox");
             }
-            lAlertDialog.setMessage("© AIT 2026 (pascalh)\n\nassistanceinformatiquetoulouse@gmail.com");
+            String lText = getString(R.string.about_copyright) + "\n\n" + getString(R.string.about_email) + "\n" + getString(R.string.about_giturl);
+            lAlertDialog.setMessage(lText);
             lAlertDialog.setPositiveButton("OK", new DialogInterface.OnClickListener() {
                 public void onClick(DialogInterface dialog, int whichButton) {
                 }});
@@ -495,5 +500,20 @@ public class RemoteActivity extends AppCompatActivity {
         else {
         }
         return(super.onOptionsItemSelected(item));
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus) {
+            hideSystemBars();
+        }
+    }
+    private void hideSystemBars() {
+        WindowInsetsControllerCompat controller =
+                WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+        controller.setSystemBarsBehavior(
+                WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+        controller.hide(WindowInsetsCompat.Type.systemBars());
     }
 }
